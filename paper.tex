@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Hent}{\mathsf{H}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\title{Joint entropy concavity of weighted Bernoulli sums with a single collision}
+\author{Research draft prepared for Luis Torres D\'iaz}
+\date{22 December 2026\\[4pt]\small Unreviewed AI-assisted research note --- for mathematical review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let independent Bernoulli variables have arbitrary success probabilities and
+fixed positive real weights. If the weighted subset-sum map has exactly one
+collision (one pair of distinct configurations with equal sums), we prove that
+the Shannon entropy of the weighted sum is jointly concave in all success
+probabilities. The proof reduces the collision to an identification of
+opposite vertices of the Boolean cube, computes the directional Hessian
+exactly, and bounds its normalized off-diagonal entries by diagonal
+dominance. The argument applies in every dimension $n\geq 3$ and, in
+particular, to the three-variable heterogeneous case with distinct weights
+$a,b,a+b$ left unresolved in a September 2026 MathOverflow discussion.
+The general conjecture allowing multiple collisions is not settled by this
+result.
+\end{abstract}
+
+\section{Introduction and statement}
+The Shepp--Olkin theorem \cite{hillion} establishes the joint concavity of
+Shannon entropy for sums of independent, unweighted Bernoulli variables.
+For weighted sums, the analogous assertion with a common Bernoulli parameter
+was proposed in the context of recursive overlap distributions by
+Neunh\"auserer \cite{neun}. The discussion \cite{mo} also considered
+distinct Bernoulli parameters and noted that general joint concavity fails;
+the three-variable pattern $a,b,a+b$ with $a\ne b$ was explicitly left
+unresolved in the update dated 15 September 2026.
+
+Let $B_i\sim\Bern(p_i)$, $1\leq i\leq n$, be mutually independent, and let
+$w_i>0$ be fixed real numbers. Write
+\[
+S=\sum_{i=1}^{n}w_iB_i,\qquad
+f(\varepsilon)=\sum_{i=1}^{n}w_i\varepsilon_i
+\quad(\varepsilon\in\{0,1\}^n).
+\]
+We use natural logarithms and the convention $0\log0=0$.
+
+\begin{theorem}\label{main}
+Suppose $n\geq3$ and that exactly one unordered pair
+$\{\varepsilon,\eta\}$ of distinct Boolean configurations satisfies
+$f(\varepsilon)=f(\eta)$. Then
+\[
+(p_1,\ldots,p_n)\longmapsto\Hent(S)
+=-\sum_s\Pr(S=s)\log\Pr(S=s)
+\]
+is concave on $[0,1]^n$, and its Hessian is negative definite on $(0,1)^n$.
+\end{theorem}
+
+\begin{corollary}\label{three}
+For any distinct positive reals $a,b$, the entropy of
+$aB_1+bB_2+(a+b)B_3$ is jointly concave in the three Bernoulli parameters.
+\end{corollary}
+
+The assumption is nonvacuous in arbitrary dimension: take
+$w_i=2^{i-1}$ for $1\leq i<n$ and $w_n=2^{n-1}-1$. The first $n-1$
+weights give each integer in $[0,w_n]$ exactly once, and including the last
+weight gives each integer in $[w_n,2w_n]$ exactly once. Only $w_n$ is
+represented twice.
+
+\section{Proof of Theorem~\ref{main}}
+
+\subsection{Identification of opposite vertices}
+The colliding configurations $\varepsilon,\eta$ must differ in every
+coordinate: if they agreed in a coordinate, flipping that coordinate in
+both configurations would yield another distinct colliding pair. Replacing
+coordinates by their complements as necessary brings the pair to
+$0^n,1^n$. This is an affine bijection of the probability parameter cube,
+and so preserves joint concavity. Let $r_i\in(0,1)$ denote the success
+probabilities after the coordinate changes. Set
+\[
+x=\prod_i r_i,\quad y=\prod_i(1-r_i),\quad
+h(r)=-r\log r-(1-r)\log(1-r).
+\]
+The entropy of the product distribution is $\sum_i h(r_i)$. Merging
+only the two atoms of masses $x,y$ gives exactly
+\begin{equation}\label{entropy}
+H(r)=\sum_i h(r_i)-F(x,y),\qquad
+F(x,y)=(x+y)\log(x+y)-x\log x-y\log y.
+\end{equation}
+All subsequent arguments concern interior points, where $x,y>0$.
+
+\subsection{An exact Hessian formula}
+At a fixed interior point put
+\[
+d_i=r_i(1-r_i),\quad c=\frac{xy}{x+y},\quad
+A=x\log(1+y/x),\quad B=y\log(1+x/y).
+\]
+Consider an arbitrary fixed direction $v=(v_i)$ and set $u_i=v_i/d_i$.
+Along the affine line $r+tv$, with derivatives evaluated at $t=0$,
+\begin{align*}
+x'/x&=\sum_i(1-r_i)u_i,&
+y'/y&=-\sum_i r_i u_i,\\
+x''/x&=2\sum_{i<j}(1-r_i)(1-r_j)u_i u_j,&
+y''/y&=2\sum_{i<j}r_i r_j u_i u_j.
+\end{align*}
+The second differential of $F$ is
+\[
+D^2F(x,y)[(X,Y),(X,Y)]
+=-c\left(\frac{X}{x}-\frac{Y}{y}\right)^2.
+\]
+Also $F_x=\log(1+y/x)$, $F_y=\log(1+x/y)$ and $h''(r_i)=-1/d_i$.
+Applying the chain rule in \eqref{entropy} yields
+\begin{equation}\label{qform}
+-D_v^2H=\sum_i D_i u_i^2+2\sum_{i<j} e_{ij}u_i u_j,
+\end{equation}
+where
+\[
+D_i=d_i-c,\qquad
+e_{ij}=A(1-r_i)(1-r_j)+Br_ir_j-c.
+\]
+
+\subsection{Pairwise bounds}
+Fix $i\ne j$. Introduce
+\[
+a=\prod_{k\ne i,j}r_k,\quad b=\prod_{k\ne i,j}(1-r_k),\quad
+R=r_ir_j+(1-r_i)(1-r_j),\quad \theta=\sqrt{ab}.
+\]
+In particular, $xy=d_id_j ab$ and $\theta\leq 2^{-(n-2)}$.
+The weighted harmonic mean is bounded by the corresponding arithmetic mean:
+\begin{align}
+\frac{c}{d_i}
+&=\frac{1}{r_i/((1-r_j)b)+(1-r_i)/(r_j a)}\notag\\
+&\leq r_i(1-r_j)b+(1-r_i)r_j a
+\leq 1-R.\label{harm}
+\end{align}
+The analogous inequality holds for $j$. Since $R>0$, all $D_i>0$.
+Moreover,
+\begin{equation}\label{lowerD}
+D_iD_j\geq d_id_j R^2.
+\end{equation}
+For $t>0$, $\log(1+t)<\sqrt t$: the difference has limit zero at
+$t=0$ and derivative $(1-\sqrt t)^2/(2\sqrt t(1+t))\geq0$, with
+strict increase away from the single stationary point. Thus
+$0<A,B<\sqrt{xy}$. From \eqref{lowerD},
+\begin{equation}\label{upper}
+\frac{e_{ij}}{\sqrt{D_iD_j}}<\frac{\sqrt{xy}R}{\sqrt{D_iD_j}}
+\leq\theta\leq2^{-(n-2)}.
+\end{equation}
+To bound the other sign, note that $e_{ij}\geq-c$.
+
+\paragraph{Dimension three.}
+When $n=3$, $a+b=1$. Cauchy--Schwarz implies
+\begin{align*}
+\frac{x+y}{ab}
+&=\frac{r_ir_j}{b}+\frac{(1-r_i)(1-r_j)}{a}\\
+&\geq(\sqrt{r_ir_j}+\sqrt{(1-r_i)(1-r_j)})^2\\
+&=R+2\sqrt{d_id_j}.
+\end{align*}
+Because $R-d_i-d_j=(r_i+r_j-1)^2\geq0$,
+\[
+c=\frac{d_id_j ab}{x+y}
+\leq\frac{d_id_j}{(\sqrt{d_i}+\sqrt{d_j})^2}.
+\]
+Set $z=\sqrt{d_i/d_j}>0$. The last bound gives
+\[
+\frac{D_iD_j}{c^2}
+=\left(\frac{d_i}{c}-1\right)\left(\frac{d_j}{c}-1\right)
+\geq(z^2+2z)(z^{-2}+2z^{-1})
+=5+2(z+z^{-1})\geq9.
+\]
+Hence $e_{ij}/\sqrt{D_iD_j}\geq-1/3$.
+
+\paragraph{Dimensions at least four.}
+There are at least two remaining coordinates $k,\ell$. Consequently,
+\[
+\sqrt a+\sqrt b\leq
+\sqrt{r_kr_\ell}+\sqrt{(1-r_k)(1-r_\ell)}\leq1
+\]
+by Cauchy--Schwarz, so $1-a-b\geq2\theta$.
+Adding the two instances of \eqref{harm},
+\[
+\frac{c}{d_i}+\frac{c}{d_j}
+\leq(a+b)\bigl(r_i(1-r_j)+(1-r_i)r_j\bigr)
+\leq a+b.
+\]
+Therefore
+\[
+\frac{D_iD_j}{d_id_j}
+=1-\frac{c}{d_i}-\frac{c}{d_j}+\frac{c^2}{d_id_j}
+\geq1-a-b\geq2\theta.
+\]
+Since $c=xy/(x+y)\leq\sqrt{xy}/2$, it follows that
+\begin{equation}\label{low}
+\frac{c}{\sqrt{D_iD_j}}
+\leq\frac{\sqrt{d_id_j}\,\theta/2}{\sqrt{2d_id_j\theta}}
+=\frac{\sqrt\theta}{2\sqrt2}
+\leq2^{-(n+1)/2}.
+\end{equation}
+
+\subsection{Diagonal dominance and conclusion}
+Define $t_i=\sqrt{D_i}u_i$ and $m_{ij}=e_{ij}/\sqrt{D_iD_j}$ for
+$i\ne j$. Equation \eqref{qform} becomes
+\[
+-D_v^2H=\sum_i t_i^2+2\sum_{i<j}m_{ij}t_i t_j.
+\]
+For $n=3$, the bounds $-1/3\leq m_{ij}<1/2$ give
+$|m_{ij}|<1/2$. For $n\geq4$, (\ref{upper}) and (\ref{low}) give
+\[
+|m_{ij}|\leq \max\{2^{-(n-2)},2^{-(n+1)/2}\}<\frac{1}{n-1}.
+\]
+The last strict inequality holds at $n=4$ and persists by induction:
+the denominators on the left grow by factors $2$ and $\sqrt2$,
+respectively, whereas $(n-1)$ grows by a factor $n/(n-1)\leq4/3$.
+For any $n\geq3$, applying $2|t_it_j|\leq t_i^2+t_j^2$ gives
+\[
+-D_v^2H\geq\sum_i\left(1-\sum_{j\ne i}|m_{ij}|\right)t_i^2>0
+\qquad(v\ne0).
+\]
+Thus the Hessian is negative definite throughout the open cube.
+Concavity on the closed cube follows by continuity of each finite
+probability law and of $-q\log q$ at zero. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\begin{proof}[Proof of Corollary~\ref{three}]
+The subset sums, with multiplicity, are
+$0,a,b,a+b,a+b,2a+b,a+2b,2a+2b$.
+For $a,b>0$ and $a\ne b$, only $a+b$ occurs twice.
+Apply Theorem~\ref{main}.
+\end{proof}
+
+\section{Scope and disclosure}
+The proof applies more generally to any deterministic coarsening of a
+product Bernoulli distribution that identifies exactly one opposite
+pair of Boolean configurations and leaves all other atoms distinct.
+The theorem does not establish joint concavity with multiple
+collisions, nor does it settle the general common-parameter conjecture
+without the single-collision hypothesis. The proof is analytic;
+no finite enumeration or numerical test is used to establish it.
+
+\medskip
+\noindent\textbf{Research status and AI disclosure.}
+The core mathematical argument and manuscript were generated with
+ChatGPT (OpenAI) in an AI-assisted research session initiated by Luis
+Torres D\'iaz. This draft is circulated for expert scrutiny and is
+not an independently peer-reviewed result or a claim of absolute
+priority. No human author is asserted to have independently verified
+every step. Any eventual formal submission must establish appropriate
+human authorship, independently verify the proof and literature, and
+disclose the use of AI.
+
+\begin{thebibliography}{9}
+\bibitem{hillion}
+E.~Hillion and O.~Johnson,
+A proof of the Shepp--Olkin entropy concavity conjecture,
+\emph{Bernoulli} \textbf{23}(4B) (2017), 3638--3649.
+\href{https://doi.org/10.3150/16-BEJ860}{doi:10.3150/16-BEJ860}.
+
+\bibitem{neun}
+J.~Neunh\"auserer,
+Recursive overlap Bernoulli distributions and an entropy concavity conjecture,
+\href{https://arxiv.org/abs/2609.05546}{arXiv:2609.05546} (2026).
+
+\bibitem{mo}
+J.~Neunh\"auserer (question), Amir (answer), and other contributors,
+A recursive overlap construction of finite Bernoulli-sum laws and an
+entropy-concavity conjecture, MathOverflow,
+question 514729, September 15 update of answer 515134 (2026).
+\href{https://mathoverflow.net/questions/514729/a-recursive-overlap-construction-of-finite-bernoulli-sum-laws-and-an-entropy-con/515134}{Discussion and answer}.
+Accessed 22 December 2026.
+\end{thebibliography}
+\end{document}
