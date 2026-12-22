@@ -1,16 +1,20 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm]{geometry}
+\usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Joint entropy concavity of weighted Bernoulli sums with a single collision},
+  pdfauthor={Luis Torres D\'iaz}
+}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Hent}{\mathsf{H}}
 \newcommand{\Bern}{\operatorname{Bern}}
 \title{Joint entropy concavity of weighted Bernoulli sums with a single collision}
-\author{Research draft prepared for Luis Torres D\'iaz}
+\author{Luis Torres D\'iaz}
 \date{22 December 2026\\[4pt]\small Unreviewed AI-assisted research note --- for mathematical review}
 \begin{document}
 \maketitle
@@ -21,8 +25,8 @@ collision (one pair of distinct configurations with equal sums), we prove that
 the Shannon entropy of the weighted sum is jointly concave in all success
 probabilities. The proof reduces the collision to an identification of
 opposite vertices of the Boolean cube, computes the directional Hessian
-exactly, and bounds its normalized off-diagonal entries by diagonal
-dominance. The argument applies in every dimension $n\geq 3$ and, in
+exactly, and bounds its normalized off-diagonal entries, so that negative
+definiteness follows from diagonal dominance. The argument applies in every dimension $n\geq 2$ and, in
 particular, to the three-variable heterogeneous case with distinct weights
 $a,b,a+b$ left unresolved in a September 2026 MathOverflow discussion.
 The general conjecture allowing multiple collisions is not settled by this
@@ -49,7 +53,7 @@ f(\varepsilon)=\sum_{i=1}^{n}w_i\varepsilon_i
 We use natural logarithms and the convention $0\log0=0$.
 
 \begin{theorem}\label{main}
-Suppose $n\geq3$ and that exactly one unordered pair
+Suppose $n\geq2$ and that exactly one unordered pair
 $\{\varepsilon,\eta\}$ of distinct Boolean configurations satisfies
 $f(\varepsilon)=f(\eta)$. Then
 \[
@@ -63,6 +67,10 @@ is concave on $[0,1]^n$, and its Hessian is negative definite on $(0,1)^n$.
 For any distinct positive reals $a,b$, the entropy of
 $aB_1+bB_2+(a+b)B_3$ is jointly concave in the three Bernoulli parameters.
 \end{corollary}
+
+For $n=2$, the single-collision hypothesis forces equal weights; this case
+is already included in the Shepp--Olkin theorem \cite{hillion}. We provide
+a direct argument for completeness.
 
 The assumption is nonvacuous in arbitrary dimension: take
 $w_i=2^{i-1}$ for $1\leq i<n$ and $w_n=2^{n-1}-1$. The first $n-1$
@@ -151,6 +159,16 @@ $0<A,B<\sqrt{xy}$. From \eqref{lowerD},
 \end{equation}
 To bound the other sign, note that $e_{ij}\geq-c$.
 
+\paragraph{Dimension two.}
+When $n=2$, $a=b=1$ (empty products), so $x+y=R$ and
+$c=d_id_j/R$. Hence
+\[
+D_iD_j-c^2=d_id_j\,\frac{R-d_i-d_j}{R}
+=d_id_j\,\frac{(r_i+r_j-1)^2}{R}\geq0.
+\]
+Since $A,B>0$, we have $e_{ij}>-c$, and therefore
+$e_{ij}/\sqrt{D_iD_j}>-1$.
+
 \paragraph{Dimension three.}
 When $n=3$, $a+b=1$. Cauchy--Schwarz implies
 \begin{align*}
@@ -206,6 +224,7 @@ $i\ne j$. Equation \eqref{qform} becomes
 \[
 -D_v^2H=\sum_i t_i^2+2\sum_{i<j}m_{ij}t_i t_j.
 \]
+For $n=2$, the dimension-two bound and \eqref{upper} give $|m_{12}|<1$.
 For $n=3$, the bounds $-1/3\leq m_{ij}<1/2$ give
 $|m_{ij}|<1/2$. For $n\geq4$, (\ref{upper}) and (\ref{low}) give
 \[
@@ -214,7 +233,7 @@ $|m_{ij}|<1/2$. For $n\geq4$, (\ref{upper}) and (\ref{low}) give
 The last strict inequality holds at $n=4$ and persists by induction:
 the denominators on the left grow by factors $2$ and $\sqrt2$,
 respectively, whereas $(n-1)$ grows by a factor $n/(n-1)\leq4/3$.
-For any $n\geq3$, applying $2|t_it_j|\leq t_i^2+t_j^2$ gives
+For any $n\geq2$, applying $2|t_it_j|\leq t_i^2+t_j^2$ gives
 \[
 -D_v^2H\geq\sum_i\left(1-\sum_{j\ne i}|m_{ij}|\right)t_i^2>0
 \qquad(v\ne0).
@@ -222,7 +241,7 @@ For any $n\geq3$, applying $2|t_it_j|\leq t_i^2+t_j^2$ gives
 Thus the Hessian is negative definite throughout the open cube.
 Concavity on the closed cube follows by continuity of each finite
 probability law and of $-q\log q$ at zero. This proves
-Theorem~\ref{main}.\hfill$\square$
+Theorem~\ref{main}.\qed
 
 \begin{proof}[Proof of Corollary~\ref{three}]
 The subset sums, with multiplicity, are
@@ -237,7 +256,10 @@ product Bernoulli distribution that identifies exactly one opposite
 pair of Boolean configurations and leaves all other atoms distinct.
 The theorem does not establish joint concavity with multiple
 collisions, nor does it settle the general common-parameter conjecture
-without the single-collision hypothesis. The proof is analytic;
+without the single-collision hypothesis. With several collisions, the
+colliding pairs need not be opposite vertices, and several merge terms
+contribute to the Hessian at once, so the reduction and the bounds used
+here no longer apply directly. The proof is analytic;
 no finite enumeration or numerical test is used to establish it.
 
 \medskip
@@ -246,10 +268,10 @@ The core mathematical argument and manuscript were generated with
 ChatGPT (OpenAI) in an AI-assisted research session initiated by Luis
 Torres D\'iaz. This draft is circulated for expert scrutiny and is
 not an independently peer-reviewed result or a claim of absolute
-priority. No human author is asserted to have independently verified
-every step. Any eventual formal submission must establish appropriate
-human authorship, independently verify the proof and literature, and
-disclose the use of AI.
+priority. Luis Torres D\'iaz has reviewed the revised argument and takes
+responsibility for this research note. Independent expert verification
+and a comprehensive prior-literature check remain pending. Any eventual
+formal submission must disclose the use of AI.
 
 \begin{thebibliography}{9}
 \bibitem{hillion}
